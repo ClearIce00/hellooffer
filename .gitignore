@@ -1,0 +1,8 @@
+node_modules/
+.npm/
+.pnpm-store/
+.scratch/
+dist/
+release/
+*.local
+.env*
