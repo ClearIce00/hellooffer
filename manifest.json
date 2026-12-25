@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "HelloOffer · 求职助手",
+  "version": "1.3.0",
+  "minimum_chrome_version": "116",
+  "description": "在 BOSS 直聘与智联招聘中根据岗位生成开场白。可选关联简历、分析匹配依据，确认后填入聊天框。",
+  "permissions": ["storage"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "action": { "default_title": "打开HelloOffer 工作台" },
+  "icons": { "16": "16.png", "32": "32.png", "48": "48.png", "128": "128.png" },
+  "options_ui": { "page": "index.html", "open_in_tab": true },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["https://*.zhipin.com/*", "https://*.zhaopin.com/*", "https://*.zhaopin.cn/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle": { "suggested_key": { "default": "Alt+Shift+J" }, "description": "展开或收起HelloOffer助手" }
+  }
+}
